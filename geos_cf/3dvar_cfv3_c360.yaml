@@ -4,9 +4,9 @@
 
 #   swell create 3dvar_cf_cycle -o /Users/jbarre/swell-config/geos_cf/3dvar_cf_cycle.yaml
 
-experiment_id: cfv3_3dvar_cycle_t1_c90
+experiment_id: cfv3_3dvar_cycle_t1_c360
 
-r2d2_experiment_id: cfv3_3dvar_cycle_t1_c90
+r2d2_experiment_id: cfv3_3dvar_cycle_t1_c360
 r2d2_server: cfdev_server
 
 existing_jedi_build_directory: /discover/nobackup/jbarre/geosdev/jedi-bundle-test/build/
@@ -20,7 +20,7 @@ model_components:
 
 models:
   geos_cf:
-    horizontal_resolution: c90
+    horizontal_resolution: c360
     window_length: PT6H
     window_type: 3D
     forecast_output_frequency: PT1H
@@ -54,6 +54,7 @@ models:
       volume_mixing_ratio_of_no2: 0.2
 
     observations:
+      - ozonesonde
       - mls_o3_nrt
       - omps_o3_nm_total
       - tropomi_s5p_no2_tropo
