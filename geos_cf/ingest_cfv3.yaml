@@ -5,8 +5,8 @@
 
 experiment_id: ingest_obs_cfv3
 
-start_cycle_point: '2025-03-31T18:00:00Z'
-final_cycle_point: '2025-04-15T18:00:00Z'
+start_cycle_point: '2025-04-01T18:00:00Z'
+final_cycle_point: '2025-06-15T18:00:00Z'
 
 model_components:
   - geos_cf
@@ -20,19 +20,25 @@ models:
     window_length: PT6H
 
     obs_to_download:
+      - ozonesonde
+      - tempo_no2_tropo
       - mls_o3_nrt
       - omps_o3_nm_total
       - tropomi_s5p_no2_tropo
       - tropomi_s5p_co_total
     obs_to_ingest:
+      - ozonesonde
+      - tempo_no2_tropo
       - mls_o3_nrt
       - omps_o3_nm_total
       - tropomi_s5p_no2_tropo
       - tropomi_s5p_co_total
 
     # Directory containing ioda-converter scripts.
-    converter_path: /discover/nobackup/jbarre/geosdev/jedi-bundle-test/build/bin
+    converter_path: /discover/nobackup/projects/jcsda/s2127/maryamao/geos-esm/jedi-work/build-intel-release/bin
 
+    # ozonesonde and tempo_no2_tropo use their default download configs
+    # (WOUDC OGC index + WAF HTTPS, and NASA CMR + ASDC HTTPS respectively).
     download_obs_config_overrides:
       mls_o3_nrt:
         retrieval_method: local
@@ -42,7 +48,7 @@ models:
         s3_source: s3://meeo-s5p/OFFL/L2__NO2___/YYYY/MM/DD
       tropomi_s5p_co_total:
         retrieval_method: s3_public
-        s3_source: s3://meeo-s5p/OFFL/L2__CO____/YYYY/MM/DD      
+        s3_source: s3://meeo-s5p/OFFL/L2__CO____/YYYY/MM/DD
 
 
     # Set true for training/preview. Set false for operational R2D2 writes.
