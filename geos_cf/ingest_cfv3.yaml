@@ -5,7 +5,7 @@
 
 experiment_id: ingest_obs_cfv3
 
-start_cycle_point: '2025-04-01T18:00:00Z'
+start_cycle_point: '2025-04-05T18:00:00Z'
 final_cycle_point: '2025-06-15T18:00:00Z'
 
 model_components:
@@ -54,3 +54,6 @@ models:
     # Set true for training/preview. Set false for operational R2D2 writes.
     dry_run: false
     store_as_symlink: false
+    clean_patterns:
+      - download/*/*.*
+      - ioda/*/*.nc4
